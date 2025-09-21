@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test - Terrence's Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99);
+            background-size: 300% 300%;
+            animation: gradientFlow 60s linear infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background-color 2s ease, color 2s ease;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode {
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                linear-gradient(135deg, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99);
+            background-size: 300% 300%;
+        }
+
+        .game-container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: background 2s ease, color 2s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        body.dark-mode .game-container {
+            background: rgba(42, 42, 42, 0.95);
+            color: #e0e0e0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: -2px;
+            transition: color 2s ease;
+        }
+
+        body.dark-mode h1 {
+            color: #e0e0e0;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: background 2s ease;
+        }
+
+        body.dark-mode .stats-container {
+            background: #1a1a1a;
+        }
+
+        .stat {
+            text-align: center;
+            color: #333;
+            transition: color 2s ease;
+        }
+
+        body.dark-mode .stat {
+            color: #e0e0e0;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            transition: color 2s ease;
+        }
+
+        body.dark-mode .stat-label {
+            color: #888;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #007bff;
+            letter-spacing: -1px;
+            transition: color 2s ease;
+        }
+
+        body.dark-mode .stat-value {
+            color: #4da6ff;
+        }
+
+        .words-display {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            line-height: 2.5;
+            text-align: left;
+            min-height: 200px;
+            font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+            letter-spacing: 0.5px;
+            user-select: none;
+            transition: background 2s ease, border-color 2s ease, color 2s ease;
+        }
+
+        body.dark-mode .words-display {
+            background: #1a1a1a;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        .word {
+            display: inline-block;
+            margin-right: 0.75rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .letter {
+            color: #999;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .letter.correct {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .letter.incorrect {
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.2);
+        }
+
+        .letter.current {
+            background: rgba(0, 123, 255, 0.3);
+            position: relative;
+        }
+
+        .letter.current::before,
+        .space.current::before {
+            content: '';
+            position: absolute;
+            left: -2px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: #007bff;
+        }
+
+        .space {
+            color: #999;
+            position: relative;
+            background: rgba(200, 200, 200, 0.3);
+            border-radius: 3px;
+            min-width: 8px;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .space.correct {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.3);
+        }
+
+        .space.current {
+            background: rgba(0, 123, 255, 0.3);
+            position: relative;
+        }
+
+        .hidden-input {
+            position: absolute;
+            left: -9999px;
+            opacity: 0;
+        }
+
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .control-button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: -0.5px;
+            font-family: inherit;
+        }
+
+        .start-button {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+        }
+
+        .start-button:hover {
+            box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+            transform: translateY(-2px);
+        }
+
+        .restart-button {
+            background: linear-gradient(45deg, #6c757d, #495057);
+            color: white;
+            box-shadow: 0 4px 15px rgba(108,117,125,0.3);
+        }
+
+        .restart-button:hover {
+            box-shadow: 0 6px 20px rgba(108,117,125,0.4);
+            transform: translateY(-2px);
+        }
+
+        .back-button {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+            display: inline-block;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .back-button {
+            background: rgba(42, 42, 42, 0.9);
+            color: #e0e0e0;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .back-button:hover {
+            background: rgba(42, 42, 42, 1);
+        }
+
+        .game-result {
+            text-align: center;
+            color: #333;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            display: none;
+            transition: background 2s ease, color 2s ease;
+        }
+
+        body.dark-mode .game-result {
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        .settings-section {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .setting-group label {
+            font-weight: 300;
+            color: #333;
+            transition: color 2s ease;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .setting-group label {
+            color: #e0e0e0;
+        }
+
+        .mode-buttons, .value-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .setting-btn {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: #333;
+            font-family: inherit;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+            letter-spacing: -0.5px;
+            font-size: 0.9rem;
+        }
+
+        .setting-btn:hover {
+            border-color: #007bff;
+            background: #e3f2fd;
+        }
+
+        .setting-btn.active {
+            border-color: #007bff;
+            background: #007bff;
+            color: white;
+        }
+
+        .setting-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: #ddd;
+        }
+
+        body.dark-mode .setting-btn {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .setting-btn:hover {
+            border-color: #4da6ff;
+            background: #1a1a1a;
+        }
+
+        body.dark-mode .setting-btn.active {
+            border-color: #4da6ff;
+            background: #4da6ff;
+            color: white;
+        }
+
+        body.dark-mode .setting-btn:disabled {
+            border-color: #555;
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            99.99% { background-position: 200% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="minigames.html" class="back-button">← Back to Minigames</a>
+
+    <div class="game-container">
+        <h1>Typing Test</h1>
+
+        <div class="settings-section">
+            <div class="setting-group">
+                <label>Mode:</label>
+                <div class="mode-buttons">
+                    <button class="setting-btn active" data-mode="time" onclick="setMode('time')">Time</button>
+                    <button class="setting-btn" data-mode="words" onclick="setMode('words')">Words</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label id="valueLabel">Duration:</label>
+                <div class="value-buttons" id="valueButtons">
+                    <button class="setting-btn" data-value="15" onclick="setValue(15)">15</button>
+                    <button class="setting-btn active" data-value="30" onclick="setValue(30)">30</button>
+                    <button class="setting-btn" data-value="60" onclick="setValue(60)">60</button>
+                    <button class="setting-btn" data-value="120" onclick="setValue(120)">120</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat">
+                <span class="stat-label">Time:</span>
+                <span class="stat-value" id="timer">60</span>s
+            </div>
+            <div class="stat">
+                <span class="stat-label">WPM:</span>
+                <span class="stat-value" id="wpm">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Accuracy:</span>
+                <span class="stat-value" id="accuracy">100</span>%
+            </div>
+            <div class="stat">
+                <span class="stat-label">Wrong Words:</span>
+                <span class="stat-value" id="wrongWords">0</span>
+            </div>
+        </div>
+
+        <div class="words-display" id="wordsDisplay" onclick="document.getElementById('typingInput').focus()"></div>
+
+        <input type="text" class="hidden-input" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+        <div class="control-buttons">
+            <button id="restartButton" class="control-button restart-button" onclick="restart()">Restart</button>
+        </div>
+
+        <div id="gameResult" class="game-result"></div>
+    </div>
+
+    <script>
+        // Common words for typing test
+        const words = [
+            "the", "be", "to", "of", "and", "a", "in", "that", "have", "i", "it", "for", "not", "on", "with", "he", "as", "you", "do", "at",
+            "this", "but", "his", "by", "from", "they", "we", "say", "her", "she", "or", "an", "will", "my", "one", "all", "would", "there", "their",
+            "what", "so", "up", "out", "if", "about", "who", "get", "which", "go", "me", "when", "make", "can", "like", "time", "no", "just", "him",
+            "know", "take", "people", "into", "year", "your", "good", "some", "could", "them", "see", "other", "than", "then", "now", "look", "only",
+            "come", "its", "over", "think", "also", "back", "after", "use", "two", "how", "our", "work", "first", "well", "way", "even", "new", "want"
+        ];
+
+        let gameState = 'ready'; // ready, active, finished
+        let startTime = 0;
+        let testWords = [];
+        let currentWordIndex = 0;
+        let currentLetterIndex = 0;
+        let correctChars = 0;
+        let totalChars = 0;
+        let timer = null;
+        let timeLeft = 30;
+        let testMode = 'time'; // 'time' or 'words'
+        let testValue = 30; // 30 seconds or 30 words
+        let completedWords = 0;
+        let wrongWords = 0;
+
+        function generateWords() {
+            testWords = [];
+            const wordCount = testMode === 'words' ? testValue : 50;
+            for (let i = 0; i < wordCount; i++) {
+                testWords.push(words[Math.floor(Math.random() * words.length)]);
+            }
+            displayWords();
+        }
+
+        function displayWords() {
+            const display = document.getElementById('wordsDisplay');
+            display.innerHTML = '';
+
+            testWords.forEach((word, wordIndex) => {
+                const wordElement = document.createElement('span');
+                wordElement.className = 'word';
+                wordElement.setAttribute('data-word-index', wordIndex);
+
+                word.split('').forEach((letter, letterIndex) => {
+                    const letterElement = document.createElement('span');
+                    letterElement.className = 'letter';
+                    letterElement.textContent = letter;
+                    letterElement.setAttribute('data-letter-index', letterIndex);
+                    wordElement.appendChild(letterElement);
+                });
+
+                display.appendChild(wordElement);
+
+                // Add space after each word except the last one
+                if (wordIndex < testWords.length - 1) {
+                    const spaceElement = document.createElement('span');
+                    spaceElement.className = 'space';
+                    spaceElement.textContent = ' ';
+                    spaceElement.setAttribute('data-word-index', wordIndex);
+                    display.appendChild(spaceElement);
+                }
+            });
+
+            // Highlight first letter
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            // Only remove 'current' class, keep completed word styling
+            document.querySelectorAll('.letter, .space').forEach(element => {
+                element.classList.remove('current');
+            });
+
+            // Get current word and letter
+            const currentWord = document.querySelector(`[data-word-index="${currentWordIndex}"]`);
+            if (currentWord) {
+                const currentLetter = currentWord.querySelector(`[data-letter-index="${currentLetterIndex}"]`);
+                if (currentLetter) {
+                    currentLetter.classList.add('current');
+                }
+            }
+        }
+
+        function setMode(mode) {
+            if (gameState !== 'ready') return;
+
+            testMode = mode;
+
+            // Update mode buttons
+            document.querySelectorAll('[data-mode]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+
+            // Update value buttons and label
+            const valueLabel = document.getElementById('valueLabel');
+            const valueButtons = document.getElementById('valueButtons');
+
+            if (mode === 'time') {
+                valueLabel.textContent = 'Duration:';
+                valueButtons.innerHTML = `
+                    <button class="setting-btn" data-value="15" onclick="setValue(15)">15</button>
+                    <button class="setting-btn active" data-value="30" onclick="setValue(30)">30</button>
+                    <button class="setting-btn" data-value="60" onclick="setValue(60)">60</button>
+                    <button class="setting-btn" data-value="120" onclick="setValue(120)">120</button>
+                `;
+                testValue = 30;
+            } else {
+                valueLabel.textContent = 'Words:';
+                valueButtons.innerHTML = `
+                    <button class="setting-btn" data-value="10" onclick="setValue(10)">10</button>
+                    <button class="setting-btn active" data-value="25" onclick="setValue(25)">25</button>
+                    <button class="setting-btn" data-value="50" onclick="setValue(50)">50</button>
+                    <button class="setting-btn" data-value="100" onclick="setValue(100)">100</button>
+                `;
+                testValue = 25;
+            }
+
+            updateTimerDisplay();
+            generateWords();
+        }
+
+        function setValue(value) {
+            if (gameState !== 'ready') return;
+
+            testValue = value;
+
+            // Update value buttons
+            document.querySelectorAll('[data-value]').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-value="${value}"]`).classList.add('active');
+
+            updateTimerDisplay();
+            generateWords();
+        }
+
+        function updateTimerDisplay() {
+            if (testMode === 'time') {
+                document.getElementById('timer').textContent = timeLeft;
+            } else {
+                document.getElementById('timer').textContent = completedWords + '/' + testValue;
+            }
+        }
+
+        function startTest() {
+            if (gameState === 'active') return;
+
+            gameState = 'active';
+            startTime = Date.now();
+
+            if (testMode === 'time') {
+                timeLeft = testValue;
+            }
+
+            // Disable all setting buttons
+            document.querySelectorAll('.setting-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+
+            if (testMode === 'time') {
+                // Start timer for time mode
+                updateTimerDisplay();
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+
+                    if (timeLeft <= 0) {
+                        endTest();
+                    }
+                }, 1000);
+            } else {
+                // Words mode - just track elapsed time
+                timer = setInterval(() => {
+                    updateStats();
+                }, 100);
+            }
+        }
+
+
+        function endTest() {
+            gameState = 'finished';
+            clearInterval(timer);
+
+            const elapsed = (Date.now() - startTime) / 1000;
+            const finalWpm = Math.round((correctChars / 5) / (elapsed / 60));
+            const finalAccuracy = Math.round((correctChars / totalChars) * 100) || 0;
+
+            let rating = '';
+            if (finalWpm >= 70) rating = '🚀 Typing Master!';
+            else if (finalWpm >= 50) rating = '⚡ Lightning Fast!';
+            else if (finalWpm >= 35) rating = '👍 Great Job!';
+            else if (finalWpm >= 20) rating = '😊 Good Work!';
+            else rating = '🐢 Keep Practicing!';
+
+            const resultDiv = document.getElementById('gameResult');
+            const timeText = testMode === 'time' ?
+                (testValue === 60 ? '1 minute' : `${testValue} seconds`) :
+                `${Math.round(elapsed)} seconds`;
+            const modeText = testMode === 'words' ? `Words: <strong>${completedWords}</strong><br>` : '';
+
+            resultDiv.innerHTML = `
+                <strong>Test Complete!</strong><br><br>
+                Final Speed: <strong>${finalWpm}</strong> WPM<br>
+                Accuracy: <strong>${finalAccuracy}</strong>%<br>
+                Wrong Words: <strong>${wrongWords}</strong><br>
+                ${modeText}Time: <strong>${timeText}</strong><br><br>
+                ${rating}
+            `;
+            resultDiv.style.display = 'block';
+        }
+
+        function restart() {
+            gameState = 'ready';
+            clearInterval(timer);
+
+            currentWordIndex = 0;
+            currentLetterIndex = 0;
+            correctChars = 0;
+            totalChars = 0;
+            completedWords = 0;
+            wrongWords = 0;
+            timeLeft = testValue;
+
+            updateTimerDisplay();
+            document.getElementById('wpm').textContent = '0';
+            document.getElementById('accuracy').textContent = '100';
+            document.getElementById('wrongWords').textContent = '0';
+            document.getElementById('typingInput').value = '';
+            document.getElementById('gameResult').style.display = 'none';
+
+            // Re-enable all setting buttons
+            document.querySelectorAll('.setting-btn').forEach(btn => {
+                btn.disabled = false;
+            });
+
+            generateWords();
+            document.getElementById('typingInput').focus();
+        }
+
+        // Handle typing
+        document.getElementById('typingInput').addEventListener('input', function(e) {
+            // Auto-start test when typing begins
+            if (gameState === 'ready') {
+                startTest();
+            }
+
+            if (gameState !== 'active') return;
+
+            const typed = e.target.value;
+            const currentWord = testWords[currentWordIndex];
+
+            // Check if word is complete (ends with space)
+            if (typed.endsWith(' ')) {
+                const typedWord = typed.slice(0, -1);
+                processWord(typedWord, currentWord);
+                e.target.value = '';
+                moveToNextWord();
+                return;
+            }
+
+            // Check if this is the last word and it's complete
+            const isLastWordInWordMode = testMode === 'words' && currentWordIndex === testValue - 1;
+            const isLastWordInTimeMode = testMode === 'time' && currentWordIndex === testWords.length - 1;
+            const isLastWord = isLastWordInWordMode || isLastWordInTimeMode;
+
+            // If it's the last word and we've typed it completely, end the test
+            if (isLastWord && typed === currentWord) {
+                processWord(typed, currentWord);
+                // Mark the space as correct if it exists
+                const spaceElement = document.querySelector(`[data-word-index="${currentWordIndex}"].space`);
+                if (spaceElement) {
+                    spaceElement.classList.add('correct');
+                }
+                completedWords++;
+                e.target.value = '';
+                endTest();
+                return;
+            }
+
+            // Also end if we've typed more than the word length on the last word
+            if (isLastWord && typed.length > currentWord.length) {
+                processWord(currentWord, currentWord); // Process only the correct word length
+                // Mark the space as correct if it exists
+                const spaceElement = document.querySelector(`[data-word-index="${currentWordIndex}"].space`);
+                if (spaceElement) {
+                    spaceElement.classList.add('correct');
+                }
+                completedWords++;
+                e.target.value = '';
+                endTest();
+                return;
+            }
+
+            // Update current word display
+            updateCurrentWordDisplay(typed, currentWord);
+            updateStats();
+        });
+
+        function processWord(typedWord, actualWord) {
+            const wordElement = document.querySelector(`[data-word-index="${currentWordIndex}"]`);
+            const letters = wordElement.querySelectorAll('.letter');
+            let isWordCorrect = true;
+
+            // Mark each letter as correct or incorrect
+            for (let i = 0; i < Math.max(typedWord.length, actualWord.length); i++) {
+                const letter = letters[i];
+                if (i < typedWord.length && i < actualWord.length) {
+                    if (typedWord[i] === actualWord[i]) {
+                        letter.classList.add('correct');
+                        correctChars++;
+                    } else {
+                        letter.classList.add('incorrect');
+                        isWordCorrect = false;
+                    }
+                    totalChars++;
+                } else if (i < actualWord.length) {
+                    // Missed letter
+                    letter.classList.add('incorrect');
+                    isWordCorrect = false;
+                    totalChars++;
+                } else if (i < typedWord.length) {
+                    // Extra letter typed
+                    isWordCorrect = false;
+                }
+            }
+
+            // Count wrong words
+            if (!isWordCorrect || typedWord !== actualWord) {
+                wrongWords++;
+                document.getElementById('wrongWords').textContent = wrongWords;
+            }
+        }
+
+        function updateCurrentWordDisplay(typed, actualWord) {
+            const wordElement = document.querySelector(`[data-word-index="${currentWordIndex}"]`);
+            const letters = wordElement.querySelectorAll('.letter');
+
+            // Check if word is complete first to determine cursor position
+            const isWordComplete = typed.length === actualWord.length && currentWordIndex < testWords.length - 1;
+
+            // Remove current class from all elements
+            document.querySelectorAll('.letter, .space').forEach(element => {
+                element.classList.remove('current');
+            });
+
+            let cursorPlaced = false;
+
+            letters.forEach((letter, index) => {
+                if (index < typed.length) {
+                    if (typed[index] === actualWord[index]) {
+                        letter.classList.remove('incorrect');
+                        letter.classList.add('correct');
+                    } else {
+                        letter.classList.remove('correct');
+                        letter.classList.add('incorrect');
+                    }
+                } else if (index === typed.length && !isWordComplete) {
+                    // Only highlight current letter if word is not complete
+                    letter.classList.add('current');
+                    cursorPlaced = true;
+                } else {
+                    // Remove styling for letters not yet typed in current word
+                    if (wordElement.getAttribute('data-word-index') == currentWordIndex) {
+                        letter.classList.remove('correct', 'incorrect');
+                    }
+                }
+            });
+
+            // If word is complete, highlight the space after it
+            if (isWordComplete) {
+                const spaceElement = document.querySelector(`[data-word-index="${currentWordIndex}"].space`);
+                if (spaceElement) {
+                    spaceElement.classList.add('current');
+                    cursorPlaced = true;
+                }
+            }
+
+            // Fallback: if no cursor was placed, place it on the next letter
+            if (!cursorPlaced && typed.length < actualWord.length) {
+                const nextLetter = letters[typed.length];
+                if (nextLetter) {
+                    nextLetter.classList.add('current');
+                }
+            }
+        }
+
+        function moveToNextWord() {
+            // Mark the space after the current word as correct (if it exists)
+            const spaceElement = document.querySelector(`[data-word-index="${currentWordIndex}"].space`);
+            if (spaceElement) {
+                spaceElement.classList.add('correct');
+            }
+
+            currentWordIndex++;
+            currentLetterIndex = 0;
+            completedWords++;
+
+            // Update display for word count mode
+            if (testMode === 'words') {
+                updateTimerDisplay();
+
+                // Check if we've completed enough words
+                if (completedWords >= testValue) {
+                    endTest();
+                    return;
+                }
+            }
+
+            if (currentWordIndex >= testWords.length) {
+                endTest();
+                return;
+            }
+
+            updateDisplay();
+        }
+
+        function updateStats() {
+            if (gameState !== 'active') return;
+
+            const elapsed = (Date.now() - startTime) / 1000 / 60; // minutes
+            const wpm = elapsed > 0 ? Math.round((correctChars / 5) / elapsed) : 0;
+            const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+
+            document.getElementById('wpm').textContent = wpm;
+            document.getElementById('accuracy').textContent = accuracy;
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        // Initialize
+        generateWords();
+        updateTimerDisplay();
+        document.getElementById('typingInput').focus();
+    </script>
+</body>
+</html>

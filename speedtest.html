@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Speed Test - Terrence's Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99);
+            background-size: 300% 300%;
+            animation: gradientFlow 60s linear infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background-color 2s ease, color 2s ease;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode {
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+                linear-gradient(135deg, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99, #E6C299, #E6E699, #99D4A6, #99C2E6, #C299E6, #E699E6, #D48C99);
+            background-size: 300% 300%;
+        }
+
+        .game-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: background 2s ease, color 2s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        body.dark-mode .game-container {
+            background: rgba(42, 42, 42, 0.95);
+            color: #e0e0e0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .back-button {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+            display: inline-block;
+            letter-spacing: -0.5px;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        body.dark-mode .back-button {
+            background: rgba(42, 42, 42, 0.9);
+            color: #e0e0e0;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+
+        body.dark-mode .back-button:hover {
+            background: rgba(42, 42, 42, 1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: -2px;
+            transition: color 2s ease;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        body.dark-mode h1 {
+            color: #e0e0e0;
+        }
+
+        .game-description {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            transition: color 2s ease;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        body.dark-mode .game-description {
+            color: #b0b0b0;
+        }
+
+        .time-selector {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .time-selector label {
+            font-weight: 300;
+            color: #333;
+            transition: color 2s ease;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .time-selector label {
+            color: #e0e0e0;
+        }
+
+        .time-selector select {
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+            letter-spacing: -0.5px;
+        }
+
+        .time-selector select:hover {
+            border-color: #007bff;
+        }
+
+        .time-selector select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        body.dark-mode .time-selector select {
+            background: #2a2a2a;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode .time-selector select:hover {
+            border-color: #4da6ff;
+        }
+
+        body.dark-mode .time-selector select:focus {
+            border-color: #4da6ff;
+            box-shadow: 0 0 0 3px rgba(77,166,255,0.1);
+        }
+
+        .time-selector select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: #ddd;
+        }
+
+        body.dark-mode .time-selector select:disabled {
+            border-color: #555;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: background 2s ease;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        body.dark-mode .game-stats {
+            background: #1a1a1a;
+        }
+
+        .stat {
+            text-align: center;
+            color: #333;
+            transition: color 2s ease;
+        }
+
+        body.dark-mode .stat {
+            color: #e0e0e0;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            transition: color 2s ease;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .stat-label {
+            color: #888;
+        }
+
+        .stat span:last-child {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #007bff;
+            transition: color 2s ease;
+            letter-spacing: -1px;
+        }
+
+        body.dark-mode .stat span:last-child {
+            color: #4da6ff;
+        }
+
+        .click-test-button {
+            display: block;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(45deg, #4da6ff, #007bff);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 25px rgba(77,166,255,0.3);
+            letter-spacing: -1px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 1.0s both;
+        }
+
+        .click-test-button:hover {
+            box-shadow: 0 12px 30px rgba(77,166,255,0.4);
+        }
+
+        .click-test-button:active {
+            box-shadow: 0 4px 15px rgba(77,166,255,0.5);
+        }
+
+        .click-test-button.game-active {
+            background: linear-gradient(45deg, #ff6b6b, #ff4757);
+            animation: pulse 0.5s infinite alternate;
+        }
+
+        .click-test-button.game-finished {
+            background: linear-gradient(45deg, #2ed573, #20bf6b);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .restart-button {
+            display: block;
+            padding: 12px 30px;
+            margin: 3rem auto 1rem;
+            background: linear-gradient(45deg, #4da6ff, #007bff);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(77,166,255,0.3);
+            letter-spacing: -0.5px;
+            font-family: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+        }
+
+        .restart-button:hover {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            box-shadow: 0 6px 20px rgba(77,166,255,0.4);
+        }
+
+        .game-result {
+            text-align: center;
+            color: #333;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: background 2s ease, color 2s ease;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark-mode .game-result {
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 25px rgba(255,107,107,0.3); }
+            100% { box-shadow: 0 12px 35px rgba(255,107,107,0.6); }
+        }
+
+        @keyframes innerRipple {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            99.99% { background-position: 200% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 2rem;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .click-test-button {
+                width: 200px;
+                height: 200px;
+                font-size: 1.2rem;
+            }
+
+            .back-button {
+                top: 20px;
+                left: 20px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="minigames.html" class="back-button">← Back to Minigames</a>
+
+    <div class="game-container">
+        <h1>Click Speed Test</h1>
+        <p class="game-description">Click the button as fast as you can!</p>
+
+        <div class="time-selector">
+            <label for="timeSelect">Duration:</label>
+            <select id="timeSelect" onchange="updateTimeSelection()">
+                <option value="5">5 seconds</option>
+                <option value="10" selected>10 seconds</option>
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="60">1 minute</option>
+            </select>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat">
+                <span class="stat-label">Time:</span>
+                <span id="timer">10</span>s
+            </div>
+            <div class="stat">
+                <span class="stat-label">Clicks:</span>
+                <span id="clickCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">CPS:</span>
+                <span id="cps">0.0</span>
+            </div>
+        </div>
+
+        <button id="clickTestButton" class="click-test-button" onclick="handleClickTest(event)">
+            Click to Start!
+        </button>
+
+        <div id="gameResult" class="game-result" style="display: none;"></div>
+
+        <button id="restartButton" class="restart-button" onclick="resetGame()" style="display: none;">
+            Play Again
+        </button>
+    </div>
+
+    <script>
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        let gameState = 'ready';
+        let clickCount = 0;
+        let timeLeft = 10;
+        let gameDuration = 10;
+        let gameTimer;
+
+        function updateTimeSelection() {
+            if (gameState !== 'ready') return; // Only allow changes when game is not running
+
+            const select = document.getElementById('timeSelect');
+            gameDuration = parseInt(select.value);
+            timeLeft = gameDuration;
+
+            // Reset click count when changing duration
+            clickCount = 0;
+
+            updateDisplay();
+        }
+
+        function handleClickTest(e) {
+            const button = document.getElementById('clickTestButton');
+
+            // Only create ripple and handle clicks if not finished
+            if (gameState !== 'finished') {
+                // Create ripple effect
+                createRipple(e || window.event, button);
+
+                if (gameState === 'ready') {
+                    startGame();
+                } else if (gameState === 'active') {
+                    incrementClick();
+                }
+            }
+        }
+
+        function createRipple(event, button) {
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.left = x + size / 2 + 'px';
+            ripple.style.top = y + size / 2 + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.animation = 'innerRipple 0.6s ease-out';
+            ripple.style.pointerEvents = 'none';
+
+            button.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        function startGame() {
+            gameState = 'active';
+            clickCount = 0;
+            timeLeft = gameDuration;
+
+            const button = document.getElementById('clickTestButton');
+            button.textContent = 'CLICK!';
+            button.classList.add('game-active');
+
+            // Disable time selector during game
+            document.getElementById('timeSelect').disabled = true;
+
+            document.getElementById('gameResult').style.display = 'none';
+            updateDisplay();
+
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                updateDisplay();
+
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function incrementClick() {
+            clickCount++;
+            updateDisplay();
+        }
+
+        function endGame() {
+            gameState = 'finished';
+            clearInterval(gameTimer);
+
+            const button = document.getElementById('clickTestButton');
+            button.textContent = 'Test Complete!';
+            button.classList.remove('game-active');
+            button.classList.add('game-finished');
+
+            // Show restart button
+            document.getElementById('restartButton').style.display = 'block';
+
+            // Re-enable time selector
+            document.getElementById('timeSelect').disabled = false;
+
+            const cps = (clickCount / gameDuration).toFixed(1);
+            let rating = '';
+
+            if (cps >= 8) rating = '🔥 Lightning Fast!';
+            else if (cps >= 6) rating = '⚡ Super Quick!';
+            else if (cps >= 4) rating = '👍 Good Job!';
+            else if (cps >= 2) rating = '😊 Not Bad!';
+            else rating = '🐌 Keep Practicing!';
+
+            const timeText = gameDuration === 60 ? '1 minute' : `${gameDuration} seconds`;
+
+            const resultDiv = document.getElementById('gameResult');
+            resultDiv.innerHTML = `
+                <strong>Game Over!</strong><br><br>
+                You clicked <strong>${clickCount}</strong> times in ${timeText}.<br>
+                Average: <strong>${cps}</strong> clicks per second<br><br>
+                ${rating}
+            `;
+            resultDiv.style.display = 'block';
+        }
+
+        function resetGame() {
+            gameState = 'ready';
+            clickCount = 0;
+            timeLeft = gameDuration;
+
+            const button = document.getElementById('clickTestButton');
+            button.textContent = 'Click to Start!';
+            button.classList.remove('game-active', 'game-finished');
+
+            // Hide restart button
+            document.getElementById('restartButton').style.display = 'none';
+
+            // Re-enable time selector
+            document.getElementById('timeSelect').disabled = false;
+
+            document.getElementById('gameResult').style.display = 'none';
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('timer').textContent = timeLeft;
+            document.getElementById('clickCount').textContent = clickCount;
+
+            const elapsed = gameDuration - timeLeft;
+            const cps = elapsed > 0 ? (clickCount / elapsed).toFixed(1) : '0.0';
+            document.getElementById('cps').textContent = cps;
+        }
+    </script>
+</body>
+</html>

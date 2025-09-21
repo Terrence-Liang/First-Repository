@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terrence's Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Terrence's Website</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <div class="settings-container">
+                <button class="settings-button" onclick="toggleSettingsDropdown(event)">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,4 0 0,0 12,10M10,22C9.75,22 9.54,21.82 9.5,21.58L9.13,18.93C8.5,18.68 7.96,18.34 7.44,17.94L4.95,18.95C4.73,19.03 4.46,18.95 4.34,18.73L2.34,15.27C2.21,15.05 2.27,14.78 2.46,14.63L4.57,12.97L4.5,12L4.57,11.03L2.46,9.37C2.27,9.22 2.21,8.95 2.34,8.73L4.34,5.27C4.46,5.05 4.73,4.96 4.95,5.05L7.44,6.05C7.96,5.66 8.5,5.32 9.13,5.07L9.5,2.42C9.54,2.18 9.75,2 10,2H14C14.25,2 14.46,2.18 14.5,2.42L14.87,5.07C15.5,5.32 16.04,5.66 16.56,6.05L19.05,5.05C19.27,4.96 19.54,5.05 19.66,5.27L21.66,8.73C21.79,8.95 21.73,9.22 21.54,9.37L19.43,11.03L19.5,12L19.43,12.97L21.54,14.63C21.73,14.78 21.79,15.05 21.66,15.27L19.66,18.73C19.54,18.95 19.27,19.04 19.05,18.95L16.56,17.95C16.04,18.34 15.5,18.68 14.87,18.93L14.5,21.58C14.46,21.82 14.25,22 14,22H10M11.25,4L10.88,6.61C9.68,6.86 8.62,7.5 7.85,8.39L5.44,7.35L4.69,8.65L6.8,10.2C6.4,11.37 6.4,12.64 6.8,13.8L4.68,15.36L5.43,16.66L7.86,15.62C8.63,16.5 9.68,17.14 10.87,17.38L11.24,20H12.76L13.13,17.39C14.32,17.14 15.37,16.5 16.14,15.62L18.57,16.66L19.32,15.36L17.2,13.81C17.6,12.64 17.6,11.37 17.2,10.2L19.31,8.65L18.56,7.35L16.15,8.39C15.38,7.5 14.32,6.86 13.12,6.62L12.75,4H11.25Z"/>
+                    </svg>
+                </button>
+                <div class="settings-dropdown" id="settingsDropdown">
+                    <div class="dropdown-item has-submenu" onclick="toggleThemeDropdown(event)">
+                        Theme Settings
+                        <span class="submenu-arrow">◀</span>
+                        <div class="theme-dropdown" id="themeDropdown">
+                            <div class="theme-item" onclick="setTheme('light')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.13,13.21C5.27,14 5.53,14.78 5.97,15.5C6.39,16.22 6.93,16.84 7.53,17.35L3.36,17M20.64,7L18.87,10.79C18.73,10 18.47,9.24 18.03,8.5C17.61,7.78 17.07,7.15 16.47,6.65L20.64,7M20.66,17L16.5,17.35C17.1,16.84 17.64,16.22 18.06,15.5C18.5,14.76 18.75,14 18.89,13.21L20.66,17Z"/>
+                                </svg>
+                                Light Mode
+                            </div>
+                            <div class="theme-item" onclick="setTheme('dark')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.4 6.35,17.41C9.37,20.43 14,20.54 17.33,17.97Z"/>
+                                </svg>
+                                Dark Mode
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-item has-submenu" onclick="toggleLanguageDropdown(event)">
+                        Language Settings
+                        <span class="submenu-arrow">◀</span>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <div class="language-item" onclick="setLanguage('en')">
+                                English
+                            </div>
+                            <div class="language-item" onclick="setLanguage('es')">
+                                Español
+                            </div>
+                            <div class="language-item" onclick="setLanguage('fr')">
+                                Français
+                            </div>
+                            <div class="language-item" onclick="setLanguage('zh')">
+                                中文
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="minigames-button" onclick="window.location.href='minigames.html'">Minigames</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Hello, I'm Terrence</h1>
+                <p>Welcome to my website</p>
+                <a href="#about" class="cta-button">Learn More About Me</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Me</h2>
+                <p>Add your personal story, background, and what you're passionate about here.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h3>Skill 1</h3>
+                        <p>Description of your skill</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Skill 2</h3>
+                        <p>Description of your skill</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Skill 3</h3>
+                        <p>Description of your skill</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2>Projects</h2>
+                <p>No projects made yet</p>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Your Name. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Ensure page starts at top - multiple approaches for reliability
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+
+        window.addEventListener('beforeunload', () => {
+            window.scrollTo(0, 0);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.scrollTo(0, 0);
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Load saved language
+            const savedLanguage = localStorage.getItem('language') || 'en';
+            applyLanguage(savedLanguage);
+
+            // Animate header immediately
+            document.querySelector('header').classList.add('animate');
+
+            // Set up intersection observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+
+                        // Handle skill items with staggered animation
+                        if (entry.target.classList.contains('skills')) {
+                            const skillItems = entry.target.querySelectorAll('.skill-item');
+                            skillItems.forEach((item, index) => {
+                                setTimeout(() => {
+                                    item.classList.add('animate');
+                                }, index * 200);
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections and elements that should animate
+            const elementsToAnimate = document.querySelectorAll('.about, .skills, .projects, footer');
+            elementsToAnimate.forEach(el => observer.observe(el));
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                window.scrollTo(0, 0);
+            }, 0);
+        });
+
+
+        function toggleSettingsDropdown(e) {
+            e.preventDefault();
+
+            const button = e.currentTarget;
+            const buttonRect = button.getBoundingClientRect();
+            const clickX = e.clientX - buttonRect.left;
+            const clickY = e.clientY - buttonRect.top;
+
+            // Create ripple effect
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.left = clickX + 'px';
+            ripple.style.top = clickY + 'px';
+            ripple.style.width = '0px';
+            ripple.style.height = '0px';
+            ripple.style.background = 'radial-gradient(circle, rgba(0,191,255,0.4) 0%, rgba(0,191,255,0.2) 30%, transparent 70%)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '10';
+            ripple.style.animation = 'rippleExpand 0.6s ease-out forwards';
+
+            button.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+
+            // Toggle dropdown
+            const dropdown = document.getElementById('settingsDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        function toggleThemeDropdown(e) {
+            e.stopPropagation();
+            const themeDropdown = document.getElementById('themeDropdown');
+            const themeItem = e.currentTarget;
+
+            themeDropdown.classList.toggle('show');
+            themeItem.classList.toggle('open');
+        }
+
+        function toggleLanguageDropdown(e) {
+            e.stopPropagation();
+            const languageDropdown = document.getElementById('languageDropdown');
+            const languageItem = e.currentTarget;
+
+            languageDropdown.classList.toggle('show');
+            languageItem.classList.toggle('open');
+        }
+
+        function setTheme(theme) {
+            console.log('Setting theme to:', theme);
+
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+
+            const themeDropdown = document.getElementById('themeDropdown');
+            const settingsDropdown = document.getElementById('settingsDropdown');
+            const themeItem = document.querySelector('.has-submenu');
+
+            themeDropdown.classList.remove('show');
+            settingsDropdown.classList.remove('show');
+            themeItem.classList.remove('open');
+        }
+
+        function setLanguage(language) {
+            console.log('Setting language to:', language);
+            localStorage.setItem('language', language);
+
+            // Apply language changes immediately
+            applyLanguage(language);
+
+            const languageDropdown = document.getElementById('languageDropdown');
+            const settingsDropdown = document.getElementById('settingsDropdown');
+            const languageItem = document.querySelectorAll('.has-submenu')[1]; // Second submenu item
+
+            languageDropdown.classList.remove('show');
+            settingsDropdown.classList.remove('show');
+            languageItem.classList.remove('open');
+        }
+
+        function applyLanguage(language) {
+            const translations = {
+                en: {
+                    title: "Terrence's Website",
+                    homeNav: 'Home',
+                    aboutNav: 'About',
+                    skillsNav: 'Skills',
+                    projectsNav: 'Projects',
+                    heroTitle: "Hello, I'm Terrence",
+                    heroSubtitle: 'Welcome to my website',
+                    learnMore: 'Learn More About Me',
+                    aboutTitle: 'About Me',
+                    aboutText: 'Add your personal story, background, and what you\'re passionate about here.',
+                    skillsTitle: 'Skills',
+                    projectsTitle: 'Projects',
+                    projectsText: 'No projects made yet',
+                    minigamesButton: 'Minigames',
+                    skill1: 'Skill 1',
+                    skill2: 'Skill 2',
+                    skill3: 'Skill 3',
+                    skillDesc: 'Description of your skill'
+                },
+                es: {
+                    title: "Sitio Web de Terrence",
+                    homeNav: 'Inicio',
+                    aboutNav: 'Acerca de',
+                    skillsNav: 'Habilidades',
+                    projectsNav: 'Proyectos',
+                    heroTitle: "Hola, soy Terrence",
+                    heroSubtitle: 'Bienvenido a mi sitio web',
+                    learnMore: 'Conoce más sobre mí',
+                    aboutTitle: 'Acerca de Mí',
+                    aboutText: 'Agrega tu historia personal, antecedentes y de qué eres apasionado aquí.',
+                    skillsTitle: 'Habilidades',
+                    projectsTitle: 'Proyectos',
+                    projectsText: 'Aún no hay proyectos hechos',
+                    minigamesButton: 'Minijuegos',
+                    skill1: 'Habilidad 1',
+                    skill2: 'Habilidad 2',
+                    skill3: 'Habilidad 3',
+                    skillDesc: 'Descripción de tu habilidad'
+                },
+                fr: {
+                    title: "Site Web de Terrence",
+                    homeNav: 'Accueil',
+                    aboutNav: 'À propos',
+                    skillsNav: 'Compétences',
+                    projectsNav: 'Projets',
+                    heroTitle: "Bonjour, je suis Terrence",
+                    heroSubtitle: 'Bienvenue sur mon site web',
+                    learnMore: 'En savoir plus sur moi',
+                    aboutTitle: 'À Propos de Moi',
+                    aboutText: 'Ajoutez votre histoire personnelle, votre parcours et ce qui vous passionne ici.',
+                    skillsTitle: 'Compétences',
+                    projectsTitle: 'Projets',
+                    projectsText: 'Aucun projet créé pour le moment',
+                    minigamesButton: 'Mini-jeux',
+                    skill1: 'Compétence 1',
+                    skill2: 'Compétence 2',
+                    skill3: 'Compétence 3',
+                    skillDesc: 'Description de votre compétence'
+                },
+                zh: {
+                    title: "Terrence的网站",
+                    homeNav: '首页',
+                    aboutNav: '关于',
+                    skillsNav: '技能',
+                    projectsNav: '项目',
+                    heroTitle: "你好，我是Terrence",
+                    heroSubtitle: '欢迎来到我的网站',
+                    learnMore: '了解更多关于我',
+                    aboutTitle: '关于我',
+                    aboutText: '在这里添加您的个人故事、背景和您热衷的事情。',
+                    skillsTitle: '技能',
+                    projectsTitle: '项目',
+                    projectsText: '还没有制作项目',
+                    minigamesButton: '小游戏',
+                    skill1: '技能 1',
+                    skill2: '技能 2',
+                    skill3: '技能 3',
+                    skillDesc: '您的技能描述'
+                }
+            };
+
+            const t = translations[language] || translations.en;
+
+            // Update text content
+            document.querySelector('.logo').textContent = t.title;
+
+            // Update navigation
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks[0].textContent = t.homeNav;
+            navLinks[1].textContent = t.aboutNav;
+            navLinks[2].textContent = t.skillsNav;
+            navLinks[3].textContent = t.projectsNav;
+
+            // Update hero section
+            document.querySelector('.hero-content h1').textContent = t.heroTitle;
+            document.querySelector('.hero-content p').textContent = t.heroSubtitle;
+            document.querySelector('.cta-button').textContent = t.learnMore;
+
+            // Update sections
+            document.querySelector('.about h2').textContent = t.aboutTitle;
+            document.querySelector('.about p').textContent = t.aboutText;
+            document.querySelector('.skills h2').textContent = t.skillsTitle;
+            document.querySelector('.projects h2').textContent = t.projectsTitle;
+            document.querySelector('.projects p').textContent = t.projectsText;
+
+            // Update skill items
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach((item, index) => {
+                item.querySelector('h3').textContent = t[`skill${index + 1}`];
+                item.querySelector('p').textContent = t.skillDesc;
+            });
+
+            // Update minigames button
+            document.querySelector('.minigames-button').textContent = t.minigamesButton;
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const settingsContainer = document.querySelector('.settings-container');
+            const dropdown = document.getElementById('settingsDropdown');
+            const themeDropdown = document.getElementById('themeDropdown');
+            const languageDropdown = document.getElementById('languageDropdown');
+            const submenuItems = document.querySelectorAll('.has-submenu');
+
+            if (!settingsContainer.contains(e.target)) {
+                dropdown.classList.remove('show');
+                themeDropdown.classList.remove('show');
+                languageDropdown.classList.remove('show');
+                submenuItems.forEach(item => item.classList.remove('open'));
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            const mouseX = e.clientX / window.innerWidth * 100;
+            const mouseY = e.clientY / window.innerHeight * 100;
+
+            hero.style.backgroundPosition = `${mouseX}% ${mouseY}%`;
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('cta-button')) {
+                e.preventDefault();
+
+                const hero = document.querySelector('.hero');
+                const heroRect = hero.getBoundingClientRect();
+                const clickX = e.clientX - heroRect.left;
+                const clickY = e.clientY - heroRect.top;
+                const targetHref = e.target.getAttribute('href');
+
+                // Create ripple element
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.left = clickX + 'px';
+                ripple.style.top = clickY + 'px';
+                ripple.style.width = '0px';
+                ripple.style.height = '0px';
+                ripple.style.background = 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 30%, transparent 70%)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.zIndex = '10';
+                ripple.style.animation = 'rippleExpand 0.4s ease-out forwards';
+
+                hero.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                    if (targetHref) {
+                        document.querySelector(targetHref).scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 200);
+            } else {
+                const hero = document.querySelector('.hero');
+                const heroRect = hero.getBoundingClientRect();
+                const clickX = e.clientX - heroRect.left;
+                const clickY = e.clientY - heroRect.top;
+
+                // Create ripple element
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.left = clickX + 'px';
+                ripple.style.top = clickY + 'px';
+                ripple.style.width = '0px';
+                ripple.style.height = '0px';
+                ripple.style.background = 'radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 30%, transparent 70%)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.zIndex = '10';
+                ripple.style.animation = 'rippleExpand 0.4s ease-out forwards';
+
+                hero.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 400);
+            }
+        });
+
+    </script>
+</body>
+</html>
